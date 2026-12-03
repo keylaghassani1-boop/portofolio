@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balqis Keyla Ghassani – Portfolio</title>
+<meta name="description" content="Portfolio of Balqis Keyla Ghassani, Computer Science student at BINUS University. Software development, databases, and web apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#5a69a3; --blue-deep:#3f4b80; --ink:#272d52;
+  --cream:#ebdfae; --cream-soft:#f7f1d6; --white:#fffdf3;
+  --head:'Barlow Condensed','Arial Narrow',Impact,sans-serif;
+  --body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font-family:var(--body);font-size:16px;line-height:1.65;color:var(--ink);background:var(--cream)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue-deep);outline-offset:3px}
+.on-blue :focus-visible{outline-color:var(--cream)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--head);text-transform:uppercase;line-height:1;margin:0}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2px solid var(--blue)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font-family:var(--head);font-weight:800;font-size:1.35rem;text-decoration:none;color:var(--blue-deep);letter-spacing:.02em;text-transform:uppercase}
+.menu{display:flex;align-items:center;gap:26px}
+.menu a.l{font-family:var(--head);font-weight:700;font-size:1.1rem;text-transform:uppercase;text-decoration:none;color:var(--blue-deep);letter-spacing:.03em}
+.menu button.l{background:none;border:0;padding:0;cursor:pointer;font-family:var(--head);font-weight:700;font-size:1.1rem;text-transform:uppercase;color:var(--blue-deep);letter-spacing:.03em}
+.menu button.l:hover,.menu a.l:hover{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--body);padding:11px 22px;border-radius:999px;border:2px solid var(--blue-deep);background:var(--blue-deep);color:var(--cream-soft);text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:transparent;color:var(--blue-deep)}
+.btn.alt{background:transparent;color:var(--blue-deep)}
+.btn.alt:hover{background:var(--blue-deep);color:var(--cream-soft)}
+.on-blue .btn{background:var(--cream);border-color:var(--cream);color:var(--blue-deep)}
+.on-blue .btn:hover{background:transparent;color:var(--cream)}
+@media(max-width:720px){.menu a.l,.menu button.l{display:none}}
+
+/* hero */
+.hero{padding:56px 0 72px}
+.herogrid{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+@media(max-width:800px){.herogrid{grid-template-columns:1fr}}
+.photo{position:relative;aspect-ratio:4/5;width:100%;max-width:360px;justify-self:center;background:var(--blue);border-radius:20px;box-shadow:12px 12px 0 var(--blue-deep);display:grid;place-items:center;overflow:hidden}
+.photo span{font:800 5rem var(--head);color:var(--cream)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.hero h1{font-weight:800;font-size:clamp(2.8rem,7.5vw,5rem);color:var(--blue);line-height:.95}
+.role{font-family:var(--head);font-weight:700;font-size:clamp(1.3rem,3.5vw,1.9rem);text-transform:uppercase;color:var(--blue-deep);margin:22px 0 14px;letter-spacing:.03em}
+.hero p{max-width:38em;font-size:1.1rem;margin:0 0 28px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+
+/* sections */
+.band{padding:80px 0}
+.blue{background:var(--blue);color:var(--cream-soft)}
+.on-blue h2{color:var(--cream)}
+h2{font-weight:800;font-size:clamp(2.6rem,8vw,4.6rem);color:var(--blue);letter-spacing:-.005em}
+.intro{max-width:38em;margin:14px 0 40px;font-size:1.05rem}
+
+/* about */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+.about p{margin:0 0 16px;font-size:1.05rem}
+.facts{background:var(--cream);color:var(--ink);border-radius:20px;padding:26px 28px}
+.facts h3{font-weight:800;font-size:1.5rem;color:var(--blue-deep);margin-bottom:14px}
+.facts dl{margin:0}
+.facts dt{font-weight:600;font-size:14px;color:var(--blue-deep)}
+.facts dd{margin:0 0 12px}
+.skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:48px}
+.skill{background:var(--blue-deep);border-radius:16px;padding:20px 22px}
+.skill h3{font-weight:700;font-size:1.3rem;color:var(--cream);margin-bottom:8px}
+.skill p{margin:0}
+
+/* project cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:24px}
+.card{background:var(--white);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 0 var(--blue)}
+.cover{aspect-ratio:16/10;background:var(--blue);display:grid;place-items:center;position:relative;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover b{font-family:var(--head);font-weight:800;font-size:4.5rem;color:var(--cream);text-transform:uppercase;letter-spacing:.02em}
+.cover.c2{background:var(--cream)}.cover.c2 b{color:var(--blue)}
+.cover.c3{background:var(--blue-deep)}
+.cover i{position:absolute;right:14px;top:14px;font:600 12px var(--body);font-style:normal;background:var(--cream);color:var(--blue-deep);padding:3px 12px;border-radius:999px}
+.card .in{padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card h3{font-size:1.7rem;font-weight:700;color:var(--blue-deep);text-transform:none;letter-spacing:0}
+.card p{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.tags li{font-size:13px;font-weight:500;background:var(--cream);color:var(--blue-deep);border-radius:999px;padding:3px 13px}
+.card .btn{margin-top:auto;align-self:flex-start}
+
+/* certificates + cv */
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.cert{background:var(--blue-deep);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.cert h3{font-weight:700;font-size:1.35rem;color:var(--cream);text-transform:none}
+.cert p{margin:0;font-size:14px}
+.cert a{margin-top:10px;font-weight:600;color:var(--cream)}
+.cvbox{background:var(--blue);color:var(--cream-soft);border-radius:24px;padding:44px 40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cvbox h2{color:var(--cream);font-size:clamp(2.2rem,6vw,3.4rem)}
+.cvbox p{margin:10px 0 0;max-width:30em}
+.cvbox .btn{background:var(--cream);border-color:var(--cream);color:var(--blue-deep)}
+.cvbox .btn:hover{background:transparent;color:var(--cream)}
+footer{padding:28px 0 40px;text-align:center;font-size:14px;color:var(--blue-deep)}
+
+/* education */
+#education{padding-bottom:56px}
+#cv{padding-top:0}
+.edu{display:grid;gap:14px;margin-top:32px}
+.edurow{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center;background:var(--white);border-radius:16px;padding:20px 24px;border-left:8px solid var(--blue)}
+.yr{font-family:var(--head);font-weight:700;font-size:1.3rem;color:var(--blue);text-transform:uppercase}
+.edurow h3{font-size:1.5rem;font-weight:700;color:var(--blue-deep);text-transform:none;margin-bottom:4px}
+.edurow p{margin:0}
+@media(max-width:600px){.edurow{grid-template-columns:1fr;gap:6px}}
+
+/* project dialog */
+dialog{border:0;padding:0;border-radius:24px;width:min(680px,calc(100% - 32px));max-height:88vh;background:var(--white);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(39,45,82,.6)}
+.dhead{background:var(--blue);color:var(--cream-soft);padding:28px 30px 24px;position:relative}
+.dhead h3{font-size:clamp(2rem,6vw,2.8rem);font-weight:800;color:var(--cream);padding-right:44px}
+.dhead p{margin:8px 0 0}
+.dbody{padding:26px 30px 32px}
+.dbody h4{font:700 1.25rem var(--head);text-transform:uppercase;color:var(--blue-deep);margin:22px 0 8px;letter-spacing:.03em}
+.dbody h4:first-child{margin-top:0}
+.dbody p{margin:0 0 6px}
+.dbody ul.list{margin:0;padding-left:20px}
+.dbody ul.list li{margin-bottom:6px}
+.dbody .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.x{position:absolute;right:18px;top:18px;width:38px;height:38px;border-radius:50%;border:2px solid var(--cream);background:transparent;color:var(--cream);font:600 18px var(--body);cursor:pointer}
+.x:hover{background:var(--cream);color:var(--blue-deep)}
+
+/* contact panel */
+.shade{position:fixed;inset:0;background:rgba(39,45,82,.4);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.shade.on{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;height:100%;width:min(360px,100%);background:var(--white);z-index:31;padding:28px 28px;transform:translateX(100%);transition:transform .3s;visibility:hidden;overflow:auto}
+.panel.on{transform:none;visibility:visible}
+.panel .x{border-color:var(--blue-deep);color:var(--blue-deep);top:16px;right:16px;width:34px;height:34px;font-size:16px}
+.panel h2{font-size:2.2rem;margin-bottom:22px}
+.panel ul{list-style:none;margin:0;padding:0}
+.panel li{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;word-break:break-word}
+.panel svg{flex:none;width:20px;height:20px;margin-top:3px;fill:var(--blue)}
+.panel h3{font-size:1.25rem;font-weight:700;color:var(--blue-deep);margin:30px 0 14px;padding-top:22px;border-top:2px solid var(--cream)}
+.soc{display:flex;gap:12px}
+.soc a{width:44px;height:44px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;transition:background .15s}
+.soc a:hover{background:var(--blue)}
+.soc a:hover svg{fill:var(--cream)}
+.soc svg{margin:0}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#atas">Balqis Keyla</a>
+    <nav class="menu" aria-label="Main navigation">
+      <button class="l" type="button" data-about>About</button>
+      <a class="l" href="#skills">Skills</a>
+      <a class="l" href="#proyek">Projects</a>
+      <a class="l" href="#sertifikat">Certificates</a>
+      <a class="l" href="#education">Education</a>
+      <a class="l" href="#cv">CV</a>
+      <button class="btn" id="openContact" type="button" aria-controls="contactPanel" aria-expanded="false">Contact me</button>
+    </nav>
+  </div>
+</header>
+
+<main id="atas">
+  <section class="hero">
+    <div class="wrap herogrid">
+      <div>
+        <h1>Balqis Keyla Ghassani</h1>
+        <div class="role">Computer Science Student · Aspiring Software Developer</div>
+        <p>Interested in software development, cloud computing, and AI. I build web apps with Python, Flask, PostgreSQL, and Docker, and I'm looking for an internship to grow as a developer.</p>
+        <div class="row">
+          <a class="btn" href="#proyek">View projects</a>
+          <button class="btn alt" type="button" data-about>About me</button>
+        </div>
+      </div>
+      <!-- Simpan fotomu di img/foto.jpg -->
+      <div class="photo"><span>BKG</span><img src="img/foto.jpg" alt="Foto Balqis Keyla Ghassani" onerror="this.remove()"></div>
+    </div>
+  </section>
+
+  <section class="band blue on-blue" id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="intro">Languages and tools I use for coding, testing, and working with data.</p>
+      <div class="skillgrid" style="margin-top:0">
+        <div class="skill"><h3>Programming</h3><p>Python, PHP, JavaScript</p></div>
+        <div class="skill"><h3>Database</h3><p>PostgreSQL, MySQL</p></div>
+        <div class="skill"><h3>Web</h3><p>HTML, CSS</p></div>
+        <div class="skill"><h3>Tools</h3><p>Docker, Git, GitHub, Figma</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="proyek">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="intro">Four university projects I've worked on. Click “View project” to see the details.</p>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="band blue on-blue" id="sertifikat">
+    <div class="wrap">
+      <h2>Certificates</h2>
+      <p class="intro">Certificates I've earned so far.</p>
+      <div class="certs" id="certs"></div>
+    </div>
+  </section>
+
+  <section class="band" id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+      <div class="edu">
+        <div class="edurow"><div class="yr">2024 – Present</div><div><h3>BINUS University</h3><p>Bachelor of Computer Science, currently in semester 5</p></div></div>
+        <div class="edurow"><div class="yr">2021 – 2024</div><div><h3>SMAN 22 Bandung</h3><p>Senior high school</p></div></div>
+        <div class="edurow"><div class="yr">2018 – 2021</div><div><h3>SMPI Al Azhar 36 Bandung</h3><p>Junior high school</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="cv">
+    <div class="wrap">
+      <div class="cvbox on-blue">
+        <div>
+          <h2>Curriculum vitae</h2>
+          <p>Download my CV to see my education, skills, projects, and organizational experience.</p>
+        </div>
+        <!-- Simpan file CV di folder "cv" dengan nama persis seperti di bawah -->
+        <a class="btn" href="cv/CV-Balqis-Keyla-Ghassani.pdf" download>Download CV (PDF)</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Balqis Keyla Ghassani</footer>
+
+<!-- Panel kontak -->
+<div class="shade" id="shade"></div>
+<aside class="panel" id="contactPanel" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+  <button class="x" type="button" id="closeContact" aria-label="Close contact panel">✕</button>
+  <h2 id="cTitle">Get in touch</h2>
+  <ul>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7L4 7.5V8l8 5 8-5v-.5L12 12Z"/></svg><a href="mailto:keylaghassani1@gmail.com">keylaghassani1@gmail.com</a></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.4.56 3.5a1 1 0 0 1-.25 1Z"/></svg><a href="tel:+6281807387896">0818 0738 7896</a></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg><span>Bandung, West Java</span></li>
+  </ul>
+  <h3>Social media</h3>
+  <div class="soc">
+    <a href="https://github.com/keylaghassani1-boop" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.500c.5.1.7-.2.7-.5v-1.800c-2.800.6-3.400-1.200-3.400-1.200-.5-1.200-1.100-1.500-1.100-1.500-.9-.6.1-.6.1-.6 1 .1 1.500 1 1.500 1 .9 1.500 2.300 1.100 2.900.8.1-.7.4-1.100.6-1.400-2.200-.3-4.600-1.100-4.600-5 0-1.100.4-2 1-2.700-.1-.3-.4-1.300.1-2.700 0 0 .8-.3 2.800 1a9.600 9.600 0 0 1 5 0c1.900-1.300 2.800-1 2.800-1 .5 1.400.2 2.400.1 2.700.6.700 1 1.600 1 2.700 0 3.900-2.400 4.700-4.600 5 .4.300.7.900.7 1.800v2.700c0 .3.200.6.700.5A10 10 0 0 0 12 2Z"/></svg></a>
+    <a href="https://www.linkedin.com/in/balqis-keyla-ghassani-740848438/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.900 8.500H1.500V21h3.400V8.500ZM3.200 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM21 14.500c0-3.300-1.800-5.200-4.500-5.200-1.500 0-2.500.8-2.900 1.500V8.500h-3.300V21h3.400v-6.800c0-1.700.9-2.700 2.200-2.700 1.300 0 2 .9 2 2.700V21H21v-6.500Z"/></svg></a>
+  </div>
+</aside>
+
+<!-- Dialog detail proyek -->
+<dialog id="dlg" aria-labelledby="dTitle">
+  <div class="dhead">
+    <button class="x" type="button" id="closeDlg" aria-label="Close project details">✕</button>
+    <h3 id="dTitle"></h3>
+    <p id="dSub"></p>
+  </div>
+  <div class="dbody" id="dBody"></div>
+</dialog>
+
+<!-- About dialog -->
+<dialog id="aboutDlg" aria-labelledby="aTitle">
+  <div class="dhead">
+    <button class="x" type="button" id="closeAbout" aria-label="Close about">✕</button>
+    <h3 id="aTitle">About me</h3>
+    <p>Computer Science student, BINUS University</p>
+  </div>
+  <div class="dbody">
+    <p>Computer Science student at BINUS University, interested in software development, databases, and cloud computing. I build web applications with Python and Flask on the backend and PostgreSQL for data, and run them on Docker.</p>
+    <p style="margin-top:12px">I also worked with my group on Yumetrics, a web app that estimates calories from food photos using deep learning. Beyond coding, I've been deputy coordinator of the Pensi committee, a student council (OSIS) member, and a volunteer teacher.</p>
+    <div class="facts" style="margin-top:22px">
+      <dl>
+        <dt>Education</dt><dd>BSc Computer Science, BINUS University (2024 – present)</dd>
+        <dt>Location</dt><dd>Bandung, West Java</dd>
+        <dt>Languages</dt><dd>Indonesian (fluent), English (intermediate)</dd>
+      </dl>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* ====== EDIT DI SINI ======
+   Tambah proyek / sertifikat dengan menyalin satu blok {...} di bawah.
+   cover: isi dengan path gambar (mis. "img/glowlog.png") agar muncul foto proyek. Kosongkan untuk tampilan polos. */
+var GITHUB = "https://github.com/keylaghassani1-boop";
+
+var PROJECTS = [
+  { title:"Little Things Archive", short:"A web app for saving small, meaningful memories. Add, search, and filter them, with edit and delete protected by an admin PIN.",
+    status:"Completed", cover:"", initial:"LT", tone:"c1",
+    tags:["Python","Flask","SQLAlchemy","PostgreSQL","Nginx","Docker Compose","JavaScript"],
+    overview:"A web app for saving small, meaningful memories. Users can add, view, search by title, and filter memories by category. The frontend, Flask API, and PostgreSQL database run as separate Docker Compose services, with Nginx serving the frontend and forwarding /api/ requests to Flask.",
+    did:["Built the frontend (HTML, CSS, JavaScript) and a Flask backend with full CRUD for memories.","Added title search, category filters, input validation, and error handling.","Protected edit and delete actions with an admin PIN.","Designed the PostgreSQL database and connected it to the backend with SQLAlchemy.","Containerized the app with Docker Compose, using a persistent volume and a database healthcheck."],
+    links:[{label:"View on GitHub", url:GITHUB}] },
+
+  { title:"Arisan Website", short:"A website for managing arisan (rotating savings group) activities. The Figma design is done, cloud deployment is next.",
+    status:"In progress", cover:"", initial:"AW", tone:"c2",
+    tags:["Figma","SQL","Cloud","Testing"],
+    overview:"A university project: a website for managing arisan activities. It is currently in the design and implementation-planning stage.",
+    did:["Designed the website interface in Figma.","Planned the data structure and feature flow.","Next: write the SQL database, check database parameters, deploy to the cloud, and test the app."],
+    links:[{label:"View on GitHub", url:GITHUB}] },
+
+  { title:"Yumetrics", short:"A web app that recognizes fast food from a photo and estimates its calories using deep learning.",
+    status:"Completed", cover:"img/yumetrics.jpg", initial:"YM", tone:"c3",
+    tags:["Python","Flask","PyTorch","ResNet34","JavaScript","SQL"],
+    overview:"A group university project: a web app that recognizes fast food from a photo and estimates its calories using deep learning.",
+    did:["Trained the deep learning model (ResNet34 with PyTorch) to recognize fast food from photos.","Built the web app where users upload a food photo and see the estimated calories.","Integrated the trained model into a Flask backend.","Worked on nearly every part of the project, from model training to the web interface."],
+    links:[{label:"View on GitHub", url:"https://github.com/keylaghassani1-boop/Yumetrics-Project"}] },
+
+  { title:"GlowLog", short:"A skincare journal web app: log the products you use, note whether they suit your skin, and see which ones expire soon.",
+    status:"Completed", cover:"", initial:"GL", tone:"c2",
+    tags:["Python","FastAPI","PostgreSQL","Docker Compose","Pydantic","Adminer"],
+    overview:"A simple web app for logging skincare products, marking whether each one suits your skin, and flagging products that expire within 30 days. It runs fully in Docker Compose on localhost, and the data model is kept small so the focus stays on containerization.",
+    did:["Built a REST API with FastAPI to add products, list them, and find products that expire within 30 days.","Validated input with Pydantic, so invalid requests are rejected with a 422 status.","Containerized the app with a multi-stage Dockerfile and Docker Compose.","Set up PostgreSQL 16 with a named volume, a healthcheck, and a user-defined network.","Added an optional Adminer service for browsing the database."],
+    links:[{label:"View on GitHub", url:"https://github.com/keylaghassani1-boop/glowlog"}] }
+];
+
+/* file sertifikat disimpan di folder "certificates" */
+var CERTS = [
+  { title:"Oracle Dev Gym Online Certification", issuer:"Oracle", file:"certificates/oracle-dev-gym.pdf" }
+];
+/* ====== SELESAI ====== */
+
+var $ = function(id){return document.getElementById(id)};
+
+$("cards").innerHTML = PROJECTS.map(function(p,i){
+  var cover = p.cover ? '<img src="'+p.cover+'" alt="Screenshot of '+p.title+'">' : '<b>'+p.initial+'</b>';
+  return '<article class="card"><div class="cover '+p.tone+'">'+cover+'<i>'+p.status+'</i></div>'+
+    '<div class="in"><h3>'+p.title+'</h3><p>'+p.short+'</p>'+
+    '<ul class="tags">'+p.tags.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'+
+    '<button class="btn" type="button" data-i="'+i+'">View project</button></div></article>';
+}).join('');
+
+$("certs").innerHTML = CERTS.map(function(c){
+  return '<div class="cert"><h3>'+c.title+'</h3><p>'+c.issuer+'</p><a href="'+c.file+'" target="_blank" rel="noopener">View certificate</a></div>';
+}).join('');
+
+var dlg = $("dlg");
+$("cards").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-i]"); if(!b) return;
+  var p = PROJECTS[b.getAttribute("data-i")];
+  $("dTitle").textContent = p.title;
+  $("dSub").textContent = p.status;
+  $("dBody").innerHTML = '<h4>Overview</h4><p>'+p.overview+'</p>'+
+    '<h4>What I did</h4><ul class="list">'+p.did.map(function(d){return '<li>'+d+'</li>'}).join('')+'</ul>'+
+    '<h4>Tech stack</h4><ul class="tags">'+p.tags.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'+
+    '<div class="row">'+p.links.map(function(l){return '<a class="btn" href="'+l.url+'" target="_blank" rel="noopener">'+l.label+'</a>'}).join('')+'</div>';
+  dlg.showModal();
+});
+var aboutDlg = $("aboutDlg");
+document.querySelectorAll("[data-about]").forEach(function(b){ b.onclick = function(){ aboutDlg.showModal(); }; });
+$("closeAbout").onclick = function(){ aboutDlg.close(); };
+aboutDlg.addEventListener("click", function(e){ if(e.target===aboutDlg) aboutDlg.close(); });
+$("closeDlg").onclick = function(){dlg.close()};
+dlg.addEventListener("click", function(e){ if(e.target===dlg) dlg.close(); });
+
+var panel = $("contactPanel"), shade = $("shade"), openBtn = $("openContact");
+function setContact(on){
+  panel.classList.toggle("on", on); shade.classList.toggle("on", on);
+  openBtn.setAttribute("aria-expanded", on);
+  if(on) $("closeContact").focus(); else openBtn.focus();
+}
+openBtn.onclick = function(){setContact(true)};
+$("closeContact").onclick = function(){setContact(false)};
+shade.onclick = function(){setContact(false)};
+document.addEventListener("keydown", function(e){ if(e.key==="Escape" && panel.classList.contains("on")) setContact(false); });
+</script>
+</body>
+</html>
