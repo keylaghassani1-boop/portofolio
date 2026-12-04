@@ -77,7 +77,7 @@ h2{font-weight:800;font-size:clamp(2.6rem,8vw,4.6rem);color:var(--blue);letter-s
 /* project cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:24px}
 .card{background:var(--white);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 0 var(--blue)}
-.cover{aspect-ratio:16/10;background:var(--blue);display:grid;place-items:center;position:relative;overflow:hidden}
+.cover{aspect-ratio:16/9;background:var(--blue);display:grid;place-items:center;position:relative;overflow:hidden}
 .cover img{width:100%;height:100%;object-fit:cover;display:block}
 .cover b{font-family:var(--head);font-weight:800;font-size:4.5rem;color:var(--cream);text-transform:uppercase;letter-spacing:.02em}
 .cover.c2{background:var(--cream)}.cover.c2 b{color:var(--blue)}
@@ -292,14 +292,14 @@ var GITHUB = "https://github.com/keylaghassani1-boop";
 
 var PROJECTS = [
   { title:"Little Things Archive", short:"A web app for saving small, meaningful memories. Add, search, and filter them, with edit and delete protected by an admin PIN.",
-    status:"Completed", cover:"", initial:"LT", tone:"c1",
+    status:"Completed", cover:"img/little-things-archive.jpg", initial:"LT", tone:"c1",
     tags:["Python","Flask","SQLAlchemy","PostgreSQL","Nginx","Docker Compose","JavaScript"],
     overview:"A web app for saving small, meaningful memories. Users can add, view, search by title, and filter memories by category. The frontend, Flask API, and PostgreSQL database run as separate Docker Compose services, with Nginx serving the frontend and forwarding /api/ requests to Flask.",
     did:["Built the frontend (HTML, CSS, JavaScript) and a Flask backend with full CRUD for memories.","Added title search, category filters, input validation, and error handling.","Protected edit and delete actions with an admin PIN.","Designed the PostgreSQL database and connected it to the backend with SQLAlchemy.","Containerized the app with Docker Compose, using a persistent volume and a database healthcheck."],
-    links:[{label:"View on GitHub", url:GITHUB}] },
+    links:[{label:"View on GitHub", url:"https://github.com/keylaghassani1-boop/little-things-archive"}] },
 
   { title:"Arisan Website", short:"A website for managing arisan (rotating savings group) activities. The Figma design is done, cloud deployment is next.",
-    status:"In progress", cover:"", initial:"AW", tone:"c2",
+    status:"In progress", cover:"img/arisan.jpg", initial:"AW", tone:"c2",
     tags:["Figma","SQL","Cloud","Testing"],
     overview:"A university project: a website for managing arisan activities. It is currently in the design and implementation-planning stage.",
     did:["Designed the website interface in Figma.","Planned the data structure and feature flow.","Next: write the SQL database, check database parameters, deploy to the cloud, and test the app."],
@@ -313,7 +313,7 @@ var PROJECTS = [
     links:[{label:"View on GitHub", url:"https://github.com/keylaghassani1-boop/Yumetrics-Project"}] },
 
   { title:"GlowLog", short:"A skincare journal web app: log the products you use, note whether they suit your skin, and see which ones expire soon.",
-    status:"Completed", cover:"", initial:"GL", tone:"c2",
+    status:"Completed", cover:"img/glowlog.jpg", initial:"GL", tone:"c2",
     tags:["Python","FastAPI","PostgreSQL","Docker Compose","Pydantic","Adminer"],
     overview:"A simple web app for logging skincare products, marking whether each one suits your skin, and flagging products that expire within 30 days. It runs fully in Docker Compose on localhost, and the data model is kept small so the focus stays on containerization.",
     did:["Built a REST API with FastAPI to add products, list them, and find products that expire within 30 days.","Validated input with Pydantic, so invalid requests are rejected with a 422 status.","Containerized the app with a multi-stage Dockerfile and Docker Compose.","Set up PostgreSQL 16 with a named volume, a healthcheck, and a user-defined network.","Added an optional Adminer service for browsing the database."],
@@ -322,7 +322,7 @@ var PROJECTS = [
 
 /* file sertifikat disimpan di folder "certificates" */
 var CERTS = [
-  { title:"Oracle Dev Gym Online Certification", issuer:"Oracle", file:"certificates/oracle-dev-gym.pdf" }
+  { title:"Databases for Developers: Foundations", issuer:"Oracle Dev Gym · Certificate of Excellence, grade 92%", file:"certificates/oracle-dev-gym.pdf" }
 ];
 /* ====== SELESAI ====== */
 
